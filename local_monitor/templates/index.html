@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Local Monitor Web</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #0f172a;
+            color: white;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 30px auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .header h1 {
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            color: #cbd5e1;
+        }
+
+        .video-card {
+            background: #1e293b;
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+
+        .video-card h2 {
+            margin-top: 0;
+        }
+
+        .video-stream {
+            width: 100%;
+            border-radius: 12px;
+            border: 2px solid #334155;
+            background: black;
+        }
+
+        .info-box {
+            margin-top: 16px;
+            padding: 12px 16px;
+            background: #0f172a;
+            border-radius: 10px;
+            color: #cbd5e1;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📷 Local Monitor Web</h1>
+            <p>ดูภาพสดจากกล้อง Jetson ในเครือข่ายเดียวกัน</p>
+        </div>
+
+        <div class="video-card">
+            <h2>Live Camera</h2>
+            <img src="{{ url_for('video_feed') }}" class="video-stream" alt="Live Stream">
+
+            <div class="info-box">
+                กล้องนี้คือ stream สดจาก Jetson ผ่าน Flask + OpenCV
+            </div>
+        </div>
+    </div>
+</body>
+</html>
